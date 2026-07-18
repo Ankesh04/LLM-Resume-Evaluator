@@ -47,7 +47,7 @@ Preferred Qualifications
 - Excellent written and verbal communication skills
 """
 
-class Job_Dis(BaseModel):
+class Job_Des(BaseModel):
     role:str
     required_skills:list[str]
     preffered_skills:list[str]
@@ -55,7 +55,7 @@ class Job_Dis(BaseModel):
     educational_requirements:list[str]
     responsibilities:list[str]
 
-Job_Dis_schema = Job_Dis.model_json_schema()
+Job_Des_schema = Job_Des.model_json_schema()
 
 response_format = {
     "type": "json_object"
@@ -68,7 +68,7 @@ Your job is to analyze job descriptions and extract
 structured information from them.
 
 Return ONLY valid JSON matching this schema:
-{Job_Dis_schema}
+{Job_Des_schema}
 IMPORTANT:
 Do NOT return the schema itself.
 Do NOT return fields like "properties", "title" or "type".
@@ -96,3 +96,7 @@ message_user = {
 
 messages = [message_system, message_user]
 
+response = client.chat.completions.create(model = model, messages = messages, response_format = response_format)
+answer = response.choices[0].message.content
+print(answer)
+raw_json=answer
