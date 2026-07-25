@@ -140,4 +140,3 @@ class Resume(BaseModel):
 
 resume_schema = Resume.model_json_schema()
 def final_score(job, resume):
-    
